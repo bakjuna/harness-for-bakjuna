@@ -8,7 +8,7 @@
 | 패키지 | pnpm workspace |
 | 언어 | TypeScript, typescript-eslint와 Nest CLI가 지원하는 최신 버전 |
 | 서버 | NestJS |
-| 내구성 실행 | DBOS Transact (`@dbos-inc/dbos-sdk`) |
+| 워크플로 | DBOS Transact (`@dbos-inc/dbos-sdk`) |
 | DB | PostgreSQL, drizzle-orm, drizzle-kit |
 | 클라이언트 | Vite, React, TanStack Router, TanStack Query |
 | 3D | three.js, @react-three/fiber, drei |
@@ -21,4 +21,4 @@
 | 정적분석 | tsc, biome, ESLint(typescript-eslint), archlint |
 | 테스트 | vitest |
 
-상위 도구의 지원 범위 때문에 TypeScript를 최신보다 낮은 버전으로 고정하면, 저장소의 `docs/decisions.md`에 ADR을 쓰고 재검토 조건(예: typescript-eslint가 7.x 지원)을 적는다.
+상위 도구의 지원 범위 때문에 TypeScript를 최신보다 낮은 버전으로 고정하면, 저장소의 `docs/adr/`에 ADR을 쓰고 바꾸는 조건(예: typescript-eslint가 7.x 지원)을 적는다.

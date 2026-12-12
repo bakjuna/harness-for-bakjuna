@@ -6,14 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": [
-      "**",
-      "!**/dist",
-      "!**/*.gen.ts",
-      "!**/generated",
-      "!**/public",
-      "!**/drizzle"
-    ]
+    "includes": ["**", "!**/dist", "!**/*.gen.ts", "!**/generated", "!**/public", "!**/drizzle"]
   },
   "formatter": {
     "enabled": true,
@@ -56,10 +49,7 @@
         "noConsole": {
           "level": "error",
           "options": {
-            "allow": [
-              "warn",
-              "error"
-            ]
+            "allow": ["warn", "error"]
           }
         }
       },
@@ -80,9 +70,7 @@
   },
   "overrides": [
     {
-      "includes": [
-        "**/*.module.ts"
-      ],
+      "includes": ["**/*.module.ts"],
       "linter": {
         "rules": {
           "complexity": {

@@ -4,28 +4,16 @@ bakjuna의 저장소들이 따르는 코딩, 글쓰기, 작업 규칙과, 그 �
 
 | 폴더 | 들어 있는 문서 |
 |---|---|
-| [coding/](coding/README.md) | 스택, 분기, 에러, 함수형, reactive, API 규약, DBOS 워크플로, 무중단 마이그레이션, UI 모션, 성능, 정적분석, 테스트, 비밀값 |
+| [coding/](coding/README.md) | 스택, 레이어와 이름, 타입, 분기, 에러, 함수형, reactive, API 규약, DBOS 워크플로, 무중단 마이그레이션, UI 모션, 성능, 정적분석, 테스트, 비밀값 |
 | [writing/](writing/README.md) | Dead man theory, 단서, AI 문체(한글, 영어), 키보드 문자, 문장과 구조 |
-| [workflow/](workflow/README.md) | 작업 단위, 커밋, 검증, 승인, 에이전트 협업 |
+| [workflow/](workflow/README.md) | 작업 단위, 커밋, 검증, 승인, 에이전트 협업, 저장소에 하네스 적용하기 |
 | [config/](config/) | biome, ESLint, archlint, tsconfig, gitignore, lefthook, commit-msg, md 문자와 단어 검사 |
 
 새 규칙은 주제에 맞는 폴더에 파일 하나로 추가하고, 그 폴더 `README.md`의 표에 한 줄을 넣는다.
 
 ## 새 저장소에 적용하기
 
-```bash
-pnpm add -D harness-for-bakjuna@link:../harness-for-bakjuna
-cp ../harness-for-bakjuna/config/biome.json ../harness-for-bakjuna/config/lefthook.yml .
-cat ../harness-for-bakjuna/config/gitignore.base >> .gitignore
-```
-
-```js
-// eslint.config.js
-import { harness } from 'harness-for-bakjuna/eslint'
-export default harness({ tsconfigRootDir: import.meta.dirname })
-```
-
-NestJS 앱 루트에는 `config/archlint.nestjs.yaml`을, React 앱 루트에는 `config/archlint.react.yaml`을 `.archlint.yaml`로 복사한다.
+하네스를 저장소 옆 폴더에 clone하고 `file:` 의존성으로 설치한다. 설치 명령, 설정 파일, 훅, 확인 방법은 [workflow/repo-setup.md](workflow/repo-setup.md)에 있다.
 
 ## 저장소별 예외
 

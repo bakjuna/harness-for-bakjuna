@@ -17,10 +17,10 @@
 
 ## ESLint
 
-설정 원본은 `config/eslint.js`의 `harness()`이다. 저장소마다 `hotPathGlobs`, `adapterGlobs`, `envGlobs`로 예외 경로를 지정한다.
+설정 원본은 `config/eslint.js`의 `harness()`이다. 저장소마다 `hotPathGlobs`, `adapterGlobs`, `envGlobs`, `ignores`로 예외 경로를 지정한다. 옵션의 기본값과 예는 [repo-setup.md](../workflow/repo-setup.md)에 있다.
 
 ## archlint
 
-`@archlinter/cli`를 쓴다. 프레임워크 프리셋은 설정 파일 하나에 하나만 들어가므로 앱마다 `.archlint.yaml`을 둔다. 저장소의 `scripts/arch.ts`가 각 앱을 JSON으로 스캔하고 medium 이상 smell이 있으면 실패한다.
+`@archlinter/cli`를 쓴다. 프레임워크 프리셋은 설정 파일 하나에 하나만 들어가므로 앱마다 `.archlint.yaml`을 둔다. 저장소의 `scripts/arch.ts`가 각 앱을 JSON으로 스캔하고 medium 이상 smell이 있으면 실패한다. 스크립트 내용은 [repo-setup.md](../workflow/repo-setup.md)에 있다.
 
-레이어 import 방향은 `infrastructure`가 `application`과 `domain`을, `application`이 `domain`을 import하는 방향으로 고정한다.
+레이어마다 import할 수 있는 레이어는 [architecture.md](architecture.md)의 표를 따른다. `config/archlint.nestjs.yaml`의 `layer_violation`이 `presentation`, `application`, `domain`, `infrastructure` 폴더의 import를 검사한다.

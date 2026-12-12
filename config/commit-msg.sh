@@ -5,7 +5,7 @@ msg_file="$1"
 body=$(grep -vE '^#' "$msg_file" | grep -vE '^[A-Za-z-]+: .+@.+>$|^[A-Z][A-Za-z-]+-by: ' | sed '/^[[:space:]]*$/d')
 lines=$(printf '%s\n' "$body" | grep -c . || true)
 subject=$(printf '%s\n' "$body" | head -n1)
-fail() { echo "commit-msg: $1" >&2; echo "  예: add passkey login gate for the twin" >&2; exit 1; }
+fail() { echo "commit-msg: $1" >&2; echo "  예: add passkey login to the API" >&2; exit 1; }
 [ "$lines" -eq 1 ] || fail "한 문장(한 줄)으로 쓴다. 본문 줄이 ${lines}개다."
 printf '%s' "$subject" | LC_ALL=C grep -qE '^[ -~]+$' || fail "영어(ASCII)로 쓴다."
 printf '%s' "$subject" | grep -qE '^[a-z]+ ' || fail "소문자 동사 원형으로 시작한다."

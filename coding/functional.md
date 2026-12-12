@@ -2,7 +2,7 @@
 
 ## remeda
 
-배열, 객체, 문자열 변환은 remeda로 쓴다. 여러 단계를 거치는 변환은 `pipe`로 잇고, 데이터 마지막(data-last) 형태의 함수를 넘긴다. [review]
+배열, 객체, 문자열 변환은 remeda로 쓴다. 여러 단계를 거치는 변환은 `pipe`로 잇고 데이터를 마지막 인자로 받는(data-last) 함수를 넘긴다. [review]
 
 ```ts
 import { filter, groupBy, map, pipe, sortBy } from 'remeda'

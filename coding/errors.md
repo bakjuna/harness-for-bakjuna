@@ -1,10 +1,10 @@
 # 실패는 Result로 반환한다
 
-실패할 수 있는 함수는 `Result<T, E>` 또는 `ResultAsync<T, E>`를 반환한다. 실패 경로가 없는 순수 함수를 Result 체인에 섞을 때는 `ok()`로 감싼다.
+실패할 수 있는 함수는 `Result<T, E>` 또는 `ResultAsync<T, E>`를 반환한다. 항상 성공하는 순수 함수를 Result 체인에 넣을 때는 `ok()`로 감싼다.
 
 - 실패는 `err(...)`로 반환한다. [eslint: `throw` 차단]
 - 예외를 던지는 외부 라이브러리는 경계 파일(`**/adapters/**`, `*.adapter.ts`)에서 `Result.fromThrowable` 또는 `ResultAsync.fromPromise`로 감싼다. `try/catch`도 경계 파일에 둔다. [eslint]
-- 반환받은 Result는 `match`, `andThen`, `map`으로 소비한다. [eslint: `neverthrow/must-use-result`]
+- 반환받은 Result는 `match`, `andThen`, `map`으로 처리한다. [eslint: `neverthrow/must-use-result`]
 - `_unsafeUnwrap`은 테스트 파일에서 쓴다. [eslint]
 - 에러 타입은 `kind` 필드로 구분하는 판별 유니온으로 정의하고, 사람이 읽을 문장은 `message`에 담는다.
 

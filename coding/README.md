@@ -11,9 +11,9 @@
 | [errors.md](errors.md) | neverthrow Result로 실패 반환 |
 | [functional.md](functional.md) | const, 불변 갱신, fluent DSL, 시간 |
 | [reactive.md](reactive.md) | 서버 Observable, 클라이언트 상태 |
-| [api-contract.md](api-contract.md) | 응답 봉투, monad 입력, hey-api 클라이언트 |
+| [api-contract.md](api-contract.md) | 응답 봉투, Result로 받는 컨트롤러 입력, hey-api 클라이언트 |
 | [durable-workflows.md](durable-workflows.md) | DBOS 워크플로와 스텝 |
-| [migrations.md](migrations.md) | 배포 중에도 끊기지 않는 변경 절차 |
+| [migrations.md](migrations.md) | 확장, 전환, 정리 릴리스로 나눠 내보내는 변경 절차 |
 | [ui-motion.md](ui-motion.md) | morph와 전환 애니메이션 |
 | [performance.md](performance.md) | 3D, 번들, 쿼리 성능 |
 | [static-analysis.md](static-analysis.md) | tsc, biome, ESLint, archlint 구성 |

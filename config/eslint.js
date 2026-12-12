@@ -67,9 +67,12 @@ export const harness = ({
         '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
       },
     },
-    { files: adapterGlobs, rules: { 'no-restricted-syntax': ['error', ...coreSyntax] } },
-    { files: envGlobs, rules: { 'no-restricted-properties': 'off' } },
-    { files: hotPathGlobs, rules: { 'no-param-reassign': 'off' } },
+    // ESLint는 files가 빈 배열인 블록을 설정 오류로 처리한다. 경로가 하나 이상인 예외 블록만 넣는다.
+    ...[
+      { files: adapterGlobs, rules: { 'no-restricted-syntax': ['error', ...coreSyntax] } },
+      { files: envGlobs, rules: { 'no-restricted-properties': 'off' } },
+      { files: hotPathGlobs, rules: { 'no-param-reassign': 'off' } },
+    ].filter((block) => block.files.length > 0),
     {
       files: ['**/*.test.ts', '**/*.spec.ts', '**/*.test.tsx', '**/test/**/*.ts'],
       rules: {

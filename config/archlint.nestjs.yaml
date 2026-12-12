@@ -11,3 +11,4 @@ rules:
       - { name: domain, path: '**/domain/**', allowed_imports: [] }
       - { name: application, path: '**/application/**', allowed_imports: ['domain'] }
       - { name: infrastructure, path: '**/infrastructure/**', allowed_imports: ['domain', 'application'] }
+      - { name: presentation, path: '**/presentation/**', allowed_imports: ['domain', 'application'] }
