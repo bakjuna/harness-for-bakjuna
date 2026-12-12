@@ -10,8 +10,8 @@ const coreSyntax = [
   { selector: "VariableDeclaration[kind='let']", message: 'let 대신 const와 reduce를 쓴다. (coding/functional.md)' },
   { selector: 'IfStatement', message: 'if 대신 switch를 쓴다. (coding/branching.md)' },
   { selector: 'ConditionalExpression', message: '삼항 대신 switch를 쓴다. (coding/branching.md)' },
-  { selector: "JSXExpressionContainer > LogicalExpression[operator='&&']", message: 'JSX 조건부 렌더링은 switch를 담은 함수로 쓴다.' },
-  { selector: "JSXExpressionContainer > LogicalExpression[operator='||']", message: 'JSX 조건부 렌더링은 switch를 담은 함수로 쓴다.' },
+  { selector: ":matches(JSXElement, JSXFragment) > JSXExpressionContainer > LogicalExpression[operator='&&']", message: 'JSX 조건부 렌더링은 switch를 담은 함수로 쓴다.' },
+  { selector: ":matches(JSXElement, JSXFragment) > JSXExpressionContainer > LogicalExpression[operator='||']", message: 'JSX 조건부 렌더링은 switch를 담은 함수로 쓴다.' },
   {
     selector:
       "SwitchStatement:not(:has(SwitchCase > Literal[raw='null'])):not(:has(SwitchCase > Identifier[name='undefined'])):not(:has(SwitchCase:not([test]) TSSatisfiesExpression > TSNeverKeyword))",
