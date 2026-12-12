@@ -1,0 +1,7 @@
+extends: react
+ignore: ['**/node_modules/**', '**/dist/**', '**/public/**', '**/*.gen.ts', '**/*.test.ts', '**/*.test.tsx']
+entry_points: ['src/main.tsx', 'src/routes/**', 'auth/*.ts']
+rules:
+  cycles: high
+  god_module: { severity: high, fan_in: 25, fan_out: 20 }
+  complexity: { max_complexity: 15 }

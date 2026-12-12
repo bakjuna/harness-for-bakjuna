@@ -5,11 +5,14 @@
   "private": true,
   "exports": {
     "./eslint": "./config/eslint.js",
-    "./tsconfig.base.json": "./config/tsconfig.base.json"
+    "./tsconfig.base.json": "./config/tsconfig.base.json",
+    "./biome.json": "./config/biome.json"
   },
   "peerDependencies": {
     "eslint": ">=10",
     "typescript-eslint": ">=8",
-    "eslint-plugin-neverthrow": ">=1"
+    "eslint-plugin-neverthrow": ">=1",
+    "@biomejs/biome": ">=2",
+    "@archlinter/cli": ">=0.17"
   }
 }

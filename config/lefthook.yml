@@ -3,14 +3,20 @@ pre-commit:
   commands:
     gitleaks:
       run: gitleaks git --staged --redact --no-banner
-    lint:
-      glob: "*.{ts,tsx,js}"
+    biome:
+      glob: "*.{ts,tsx,js,json}"
+      run: pnpm exec biome check --no-errors-on-unmatched {staged_files}
+    eslint:
+      glob: "*.{ts,tsx}"
       run: pnpm exec eslint --max-warnings=0 {staged_files}
+    markdown:
+      glob: "*.md"
+      run: bash node_modules/harness-for-bakjuna/config/lint-md.sh .
+commit-msg:
+  commands:
+    format:
+      run: bash node_modules/harness-for-bakjuna/config/commit-msg.sh {1}
 pre-push:
   commands:
     check:
       run: pnpm check
-commit-msg:
-  commands:
-    conventional:
-      run: 'grep -qE "^(feat|fix|docs|chore|refactor|test|perf|build|ci|style)(\(.+\))?!?: .+" {1} || (echo "Conventional Commits 형식이 필요합니다" && exit 1)'

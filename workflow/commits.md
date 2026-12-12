@@ -1,0 +1,23 @@
+# 커밋
+
+커밋 메시지는 영어 한 문장으로 쓰고, 동사 원형으로 시작한다.
+
+| 고칠 메시지 | 고친 메시지 |
+|---|---|
+| `feat(api): add passkey login` | `Add passkey login to the API` |
+| `Added device list.` | `Add the device list endpoint` |
+| `Fix lint. Update docs.` | `Fix lint errors in the twin module` |
+| `패스키 로그인 추가` | `Add passkey login` |
+
+- 첫 단어는 대문자로 시작하는 동사 원형이다(Add, Fix, Move, Remove, Rename, Update).
+- 본문 문단은 쓰지 않는다. 바꾼 이유가 길면 PR 설명이나 ADR에 쓴다.
+- `Co-Authored-By:` 같은 트레일러는 메시지 아래에 붙일 수 있다.
+- `config/commit-msg.sh`가 commit-msg 훅에서 형식을 검사한다.
+
+## 훅
+
+| 훅 | 실행 |
+|---|---|
+| pre-commit | biome, ESLint(스테이징 파일), gitleaks |
+| commit-msg | `config/commit-msg.sh` |
+| pre-push | `pnpm check` |

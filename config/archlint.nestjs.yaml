@@ -1,0 +1,13 @@
+extends: nestjs
+ignore: ['**/node_modules/**', '**/dist/**', '**/drizzle/**', '**/*.spec.ts', '**/*.test.ts']
+entry_points: ['src/main.ts', 'scripts/*.ts']
+rules:
+  cycles: high
+  god_module: { severity: high, fan_in: 20, fan_out: 15 }
+  complexity: { max_complexity: 15 }
+  layer_violation:
+    severity: high
+    layers:
+      - { name: domain, path: '**/domain/**', allowed_imports: [] }
+      - { name: application, path: '**/application/**', allowed_imports: ['domain'] }
+      - { name: infrastructure, path: '**/infrastructure/**', allowed_imports: ['domain', 'application'] }
