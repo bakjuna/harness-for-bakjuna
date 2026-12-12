@@ -1,0 +1,22 @@
+# ---- harness-for-bakjuna: secrets (keep at top) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+**/credentials*.json
+*.sqlite
+*.db
+*.dump
+*.sql.gz
+.storage/
+# ---- build ----
+node_modules/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+.DS_Store
