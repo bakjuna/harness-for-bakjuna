@@ -20,7 +20,7 @@ const coreSyntax = [
   { selector: "NewExpression[callee.name='Date']", message: 'Date 대신 luxon DateTime을 쓴다.' },
   { selector: "CallExpression[callee.object.name='Date'][callee.property.name='now']", message: 'clock()이나 DateTime.now()를 쓴다.' },
   { selector: "MemberExpression[property.name=/^_unsafeUnwrap/]", message: '_unsafeUnwrap은 테스트 전용이다.' },
-  { selector: 'TSInterfaceDeclaration', message: 'interface 대신 zod 스키마와 z.infer를 쓴다. (coding/types.md)' },
+  { selector: 'TSInterfaceDeclaration:not(TSModuleDeclaration TSInterfaceDeclaration)', message: 'interface 대신 zod 스키마와 z.infer를 쓴다. (coding/types.md)' },
   { selector: "ClassDeclaration[id.name=/(Service|Manager|Helper|Util|Utils)$/]", message: '클래스 이름은 하는 일을 드러낸다. (coding/architecture.md)' },
   {
     selector:
