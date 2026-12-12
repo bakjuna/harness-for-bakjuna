@@ -8,7 +8,7 @@ pre-commit:
       run: pnpm exec biome check --no-errors-on-unmatched {staged_files}
     eslint:
       glob: "*.{ts,tsx}"
-      run: pnpm exec eslint --max-warnings=0 {staged_files}
+      run: pnpm exec eslint --max-warnings=0 --no-warn-ignored {staged_files}
     markdown:
       glob: "*.md"
       run: bash node_modules/harness-for-bakjuna/config/lint-md.sh .
