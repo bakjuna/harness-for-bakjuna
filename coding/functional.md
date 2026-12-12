@@ -1,11 +1,36 @@
 # 함수형 규칙
 
+## remeda
+
+배열, 객체, 문자열 변환은 remeda로 쓴다. 여러 단계를 거치는 변환은 `pipe`로 잇고, 데이터 마지막(data-last) 형태의 함수를 넘긴다. [review]
+
+```ts
+import { filter, groupBy, map, pipe, sortBy } from 'remeda'
+
+const lightsByRoom = pipe(
+  devices,
+  filter((d) => d.category === 'light'),
+  sortBy((d) => d.name),
+  groupBy((d) => d.room),
+)
+```
+
+| 하려는 일 | remeda |
+|---|---|
+| 그룹, 인덱스 | `groupBy`, `indexBy`, `partition` |
+| 정렬, 고유값 | `sortBy`, `uniqueBy` |
+| 객체 키 다루기 | `pick`, `omit`, `mapValues`, `entries`, `fromEntries` |
+| 합계, 범위 | `sumBy`, `range`, `chunk` |
+| 비교, 판별 | `isDeepEqual`, `isNonNullish` |
+
+remeda 함수가 없는 변환이나 `useFrame` 같은 hot path는 네이티브 메서드나 `for`문을 쓴다.
+
 ## 선언과 갱신
 
 - 변수는 `const`로 선언한다. [biome, eslint: `let`, `var` 차단]
 - 누적은 `reduce`로 쓴다.
 - 객체와 배열은 스프레드로 새 값을 만들어 갱신한다. [eslint: 매개변수 변형 차단]
-- 반복은 `map`, `filter`, `reduce`, `flatMap`으로 쓴다. `for`문은 측정으로 확인한 hot path에 쓴다. [biome: `forEach` 차단, review]
+- 반복은 remeda 함수나 `map`, `filter`, `reduce`, `flatMap`으로 쓴다. `for`문은 측정으로 확인한 hot path에 쓴다. [biome: `forEach` 차단, review]
 - 인자가 3개 이상이면 객체 하나로 받는다. [archlint: long parameter list]
 
 ## class를 쓰는 곳
