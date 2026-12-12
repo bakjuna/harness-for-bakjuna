@@ -10,6 +10,7 @@
 | `패스키 로그인 추가` | `add passkey login` |
 
 - 첫 단어는 소문자 동사 원형이다(add, fix, move, remove, rename, update).
+- 단어는 [writing/ai-style-en.md](../writing/ai-style-en.md)의 표를 따른다.
 - 본문 문단은 쓰지 않는다. 바꾼 이유가 길면 PR 설명이나 ADR에 쓴다.
 - `Co-Authored-By:` 같은 트레일러는 메시지 아래에 붙일 수 있다.
 - `config/commit-msg.sh`가 commit-msg 훅에서 형식을 검사한다.
