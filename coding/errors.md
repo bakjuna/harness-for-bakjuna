@@ -26,4 +26,4 @@ const findDevice = (id: string): ResultAsync<Device, DeviceError> =>
 
 `null`과 객체를 나누는 `switch`에서는 `default`가 객체 분기를 맡아 값을 반환한다. `satisfies never` 없이 `default`로 값을 반환하는 `switch`는 `null`, `undefined` 판별에만 쓴다.
 
-React 컴포넌트는 React의 계약대로 JSX를 반환한다. 컴포넌트가 부르는 데이터 함수와 계산 함수가 Result를 반환하고, 컴포넌트는 `match`로 그릴 화면을 고른다.
+React 컴포넌트는 React가 요구하는 대로 JSX를 반환한다. 컴포넌트가 부르는 데이터 함수와 계산 함수가 Result를 반환하고, 컴포넌트는 `match`로 그릴 화면을 고른다.

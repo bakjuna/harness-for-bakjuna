@@ -5,3 +5,8 @@ rules:
   cycles: high
   god_module: { severity: high, fan_in: 25, fan_out: 20 }
   complexity: { max_complexity: 15 }
+  # react, three, R3F, remeda는 화면 코드 전체가 쓰는 기반 라이브러리다. 감싸는 층을 두면 성능과 타입만 잃는다.
+  vendor_coupling: off
+  hub_dependency: off
+  # 진입 파일이 전역 CSS를 import한다.
+  side_effect_import: off

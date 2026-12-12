@@ -26,6 +26,7 @@ application 레이어는 infrastructure를 포트(zod로 만든 함수 시그니
 - 읽기 유스케이스는 `...Reader`, 상태를 바꾸는 유스케이스는 `...Changer`, `...Executor`, `...Issuer`처럼 동작 이름으로 끝낸다.
 - 저장소는 `...Repository`, 외부 연동은 `...Adapter`로 끝낸다.
 - 파일 이름은 클래스 이름의 kebab-case다.
+- 소스 폴더에 `build`, `dist`, `out`, `coverage` 이름을 쓰지 않는다. archlint와 여러 도구가 이 폴더를 빌드 결과물로 보고 건너뛰어서, 안의 import가 사라진 것으로 판정된다.
 
 ## 파일 하나에 클래스 하나
 

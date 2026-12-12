@@ -17,6 +17,10 @@ const coreSyntax = [
       "SwitchStatement:not(:has(SwitchCase > Literal[raw='null'])):not(:has(SwitchCase > Identifier[name='undefined'])):not(:has(SwitchCase:not([test]) TSSatisfiesExpression > TSNeverKeyword))",
     message: 'switch의 default는 `x satisfies never`로 닫는다. (coding/branching.md)',
   },
+  {
+    selector: 'SwitchCase > ReturnStatement[argument=null], SwitchCase > BlockStatement > ReturnStatement[argument=null]',
+    message: 'switch 안의 빈 return은 조기 반환이다. break로 끝내고 뒤 코드는 case 안으로 옮긴다. (coding/branching.md)',
+  },
   { selector: "NewExpression[callee.name='Date']", message: 'Date 대신 luxon DateTime을 쓴다.' },
   { selector: "CallExpression[callee.object.name='Date'][callee.property.name='now']", message: 'clock()이나 DateTime.now()를 쓴다.' },
   { selector: "MemberExpression[property.name=/^_unsafeUnwrap/]", message: '_unsafeUnwrap은 테스트 전용이다.' },
@@ -67,7 +71,7 @@ export const harness = ({
     { files: envGlobs, rules: { 'no-restricted-properties': 'off' } },
     { files: hotPathGlobs, rules: { 'no-param-reassign': 'off' } },
     {
-      files: ['**/*.test.ts', '**/*.spec.ts', '**/*.test.tsx'],
+      files: ['**/*.test.ts', '**/*.spec.ts', '**/*.test.tsx', '**/test/**/*.ts'],
       rules: {
         'no-restricted-syntax': ['error', ...coreSyntax.filter((r) => !r.selector.includes('_unsafeUnwrap')), ...exceptionSyntax],
       },

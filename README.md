@@ -4,7 +4,7 @@ bakjuna의 저장소들이 따르는 코딩, 글쓰기, 작업 규칙과, 그 �
 
 | 폴더 | 들어 있는 문서 |
 |---|---|
-| [coding/](coding/README.md) | 스택, 분기, 에러, 함수형, reactive, API 계약, DBOS 워크플로, 무중단 마이그레이션, UI 모션, 성능, 정적분석, 테스트, 비밀값 |
+| [coding/](coding/README.md) | 스택, 분기, 에러, 함수형, reactive, API 규약, DBOS 워크플로, 무중단 마이그레이션, UI 모션, 성능, 정적분석, 테스트, 비밀값 |
 | [writing/](writing/README.md) | Dead man theory, 단서, AI 문체, 키보드 문자, 문장과 구조 |
 | [workflow/](workflow/README.md) | 작업 단위, 커밋, 검증, 승인, 에이전트 협업 |
 | [config/](config/) | biome, ESLint, archlint, tsconfig, gitignore, lefthook, commit-msg, md 문자 검사 |
