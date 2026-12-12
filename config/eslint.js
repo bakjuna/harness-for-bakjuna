@@ -1,11 +1,38 @@
 // @ts-check
 import tseslint from 'typescript-eslint'
-import neverthrow from 'eslint-plugin-neverthrow'
+import neverthrow from './rules/must-use-result.js'
 
 /**
  * bakjuna harness ESLint flat config.
  * @param {{ tsconfigRootDir: string, adapterGlobs?: string[], envGlobs?: string[], hotPathGlobs?: string[], ignores?: string[] }} opts
  */
+const coreSyntax = [
+  { selector: "VariableDeclaration[kind='let']", message: 'let 대신 const와 reduce를 쓴다. (coding/functional.md)' },
+  { selector: 'IfStatement', message: 'if 대신 switch를 쓴다. (coding/branching.md)' },
+  { selector: 'ConditionalExpression', message: '삼항 대신 switch를 쓴다. (coding/branching.md)' },
+  { selector: "JSXExpressionContainer > LogicalExpression[operator='&&']", message: 'JSX 조건부 렌더링은 switch를 담은 함수로 쓴다.' },
+  { selector: "JSXExpressionContainer > LogicalExpression[operator='||']", message: 'JSX 조건부 렌더링은 switch를 담은 함수로 쓴다.' },
+  {
+    selector:
+      "SwitchStatement:not(:has(SwitchCase > Literal[raw='null'])):not(:has(SwitchCase > Identifier[name='undefined'])):not(:has(SwitchCase:not([test]) TSSatisfiesExpression > TSNeverKeyword))",
+    message: 'switch의 default는 `x satisfies never`로 닫는다. (coding/branching.md)',
+  },
+  { selector: "NewExpression[callee.name='Date']", message: 'Date 대신 luxon DateTime을 쓴다.' },
+  { selector: "CallExpression[callee.object.name='Date'][callee.property.name='now']", message: 'clock()이나 DateTime.now()를 쓴다.' },
+  { selector: "MemberExpression[property.name=/^_unsafeUnwrap/]", message: '_unsafeUnwrap은 테스트 전용이다.' },
+  { selector: 'TSInterfaceDeclaration', message: 'interface 대신 zod 스키마와 z.infer를 쓴다. (coding/types.md)' },
+  { selector: "ClassDeclaration[id.name=/(Service|Manager|Helper|Util|Utils)$/]", message: '클래스 이름은 하는 일을 드러낸다. (coding/architecture.md)' },
+  {
+    selector:
+      "Program:has(ClassDeclaration) > :matches(VariableDeclaration, FunctionDeclaration, TSTypeAliasDeclaration, TSEnumDeclaration, ExportNamedDeclaration[declaration.type!='ClassDeclaration'][declaration])",
+    message: '클래스 파일에는 클래스 하나만 둔다. 타입, 상수, 함수는 옆 파일로 분리한다. (coding/architecture.md)',
+  },
+]
+const exceptionSyntax = [
+  { selector: 'ThrowStatement', message: 'throw 대신 err(...)를 반환한다. (coding/errors.md)' },
+  { selector: 'TryStatement', message: 'try/catch는 adapters 경계에서만 쓴다. (coding/errors.md)' },
+]
+
 export const harness = ({
   tsconfigRootDir,
   adapterGlobs = ['**/adapters/**', '**/*.adapter.ts'],
@@ -24,39 +51,25 @@ export const harness = ({
         'prefer-const': 'error',
         'no-var': 'error',
         'no-param-reassign': ['error', { props: true }],
-        'no-restricted-syntax': [
-          'error',
-          { selector: "VariableDeclaration[kind='let']", message: 'let 금지: const + 표현식/reduce로 작성한다.' },
-          { selector: 'ThrowStatement', message: 'throw 금지: err(...)를 반환한다.' },
-          { selector: 'TryStatement', message: 'try/catch는 adapters 경계에서만. Result.fromThrowable/ResultAsync.fromPromise를 쓴다.' },
-          { selector: "NewExpression[callee.name='Date']", message: 'Date 대신 luxon DateTime을 쓴다.' },
-          { selector: "CallExpression[callee.object.name='Date'][callee.property.name='now']", message: 'DateTime.now()를 쓴다.' },
-          { selector: "MemberExpression[property.name='_unsafeUnwrap']", message: '_unsafeUnwrap은 테스트 전용.' },
-          { selector: "MemberExpression[property.name='_unsafeUnwrapErr']", message: '_unsafeUnwrapErr은 테스트 전용.' },
-        ],
+        'no-restricted-syntax': ['error', ...coreSyntax, ...exceptionSyntax],
         'no-restricted-properties': ['error', { object: 'process', property: 'env', message: 'env 모듈을 통해 읽는다.' }],
         '@typescript-eslint/only-throw-error': 'error',
-        '@typescript-eslint/switch-exhaustiveness-check': 'error',
+        '@typescript-eslint/switch-exhaustiveness-check': ['error', { considerDefaultExhaustiveForUnions: false, requireDefaultForNonUnion: true }],
+        '@typescript-eslint/no-deprecated': 'error',
+        'max-classes-per-file': ['error', 1],
         '@typescript-eslint/no-floating-promises': 'error',
         '@typescript-eslint/consistent-type-imports': 'error',
         '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
       },
     },
-    {
-      files: adapterGlobs,
-      rules: {
-        'no-restricted-syntax': [
-          'error',
-          { selector: "VariableDeclaration[kind='let']", message: 'let 금지.' },
-          { selector: 'ThrowStatement', message: 'throw 금지.' },
-        ],
-      },
-    },
+    { files: adapterGlobs, rules: { 'no-restricted-syntax': ['error', ...coreSyntax] } },
     { files: envGlobs, rules: { 'no-restricted-properties': 'off' } },
     { files: hotPathGlobs, rules: { 'no-param-reassign': 'off' } },
     {
       files: ['**/*.test.ts', '**/*.spec.ts', '**/*.test.tsx'],
-      rules: { 'no-restricted-syntax': ['error', { selector: "VariableDeclaration[kind='let']", message: 'let 금지.' }] },
+      rules: {
+        'no-restricted-syntax': ['error', ...coreSyntax.filter((r) => !r.selector.includes('_unsafeUnwrap')), ...exceptionSyntax],
+      },
     },
     { files: ['**/*.js', '**/*.mjs', '**/*.cjs'], ...tseslint.configs.disableTypeChecked },
   )

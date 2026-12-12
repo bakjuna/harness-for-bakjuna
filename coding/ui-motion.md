@@ -1,6 +1,6 @@
 # UI 모션
 
-- 상태가 바뀌는 곳에는 전환 애니메이션을 넣는다.
+- 상태가 바뀌는 화면 요소에는 전환 애니메이션을 넣는다.
 - 레이아웃 변화는 `motion`의 `layout`, `layoutId`로 morph한다.
 - 라우트 전환은 View Transitions API로 한다. TanStack Router에서는 `defaultViewTransition: true`를 켠다.
 - 지속시간은 180~320ms, 이징은 스프링을 우선한다.
